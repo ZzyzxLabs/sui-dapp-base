@@ -1,0 +1,23 @@
+query GetBalance($address: SuiAddress!, $coinType: String!) {
+  address(address: $address) {
+    balance(type: $coinType) {
+      coinType {
+        repr
+      }
+      coinObjectCount
+      totalBalance
+    }
+    coins(first: 1, type: $coinType) {
+      nodes {
+        coinBalance
+      }
+    }
+  }
+  coinMetadata(coinType: $coinType) {
+    decimals
+    name
+    symbol
+    description
+    iconUrl
+  }
+}

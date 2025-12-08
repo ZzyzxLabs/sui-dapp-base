@@ -1,0 +1,27 @@
+query GetObjectsByType($objectType: String!, $first: Int, $after: String) {
+  objects(first: $first, after: $after, filter: { type: $objectType }) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      address
+      version
+      digest
+      owner {
+        ... on AddressOwner {
+          owner {
+            address
+          }
+        }
+      }
+      asMoveObject {
+        contents {
+          type {
+            repr
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+query GetObject($address: SuiAddress!) {
+  object(address: $address) {
+    address
+    version
+    digest
+    asMoveObject {
+      contents {
+        type {
+          repr
+        }
+        json
+      }
+    }
+  }
+}
