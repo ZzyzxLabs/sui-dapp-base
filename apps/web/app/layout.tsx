@@ -3,7 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { Providers } from "./providers";
-
+import '@mysten/dapp-kit/dist/index.css';
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
