@@ -23,7 +23,7 @@ export function SigningActions() {
 				transaction: new Transaction(),
 				chain: 'sui:testnet',
 			});
-
+            setSignTxSignature(signature);
 			console.log('Signed Transaction Bytes:', bytes, 'Signature:', signature);
 		} catch (error) {
 			console.error(error);
