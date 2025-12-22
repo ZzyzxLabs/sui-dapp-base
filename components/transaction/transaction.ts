@@ -1,8 +1,8 @@
 import { Transaction } from "@mysten/sui/transactions";
-
+import { packageAd } from "./package";
 export function helloTransaction(tx: Transaction){
     tx.moveCall({
-        target: "0x2::coin::transfer",
+        target: packageAd + "::module_name::function_name",
         arguments: [
             tx.object("0xsomething"),
         ],
